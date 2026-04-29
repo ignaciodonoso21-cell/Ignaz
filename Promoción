@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vivir Sano — Promoción de la Salud Comunal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --verde: #2d6a4f;
+      --verde-claro: #52b788;
+      --verde-suave: #b7e4c7;
+      --naranja: #e07a2f;
+      --naranja-suave: #fddcbc;
+      --crema: #faf6ef;
+      --texto: #1a2e23;
+      --gris: #6b7280;
+      --blanco: #ffffff;
+      --radio: 18px;
+      --sombra: 0 8px 40px rgba(45,106,79,0.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--crema); color: var(--texto); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(250,246,239,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(82,183,136,0.2);
+      padding: 16px 40px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--verde); }
+    .nav-logo span { color: var(--naranja); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--texto); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--verde-claro); }
+    .nav-cta { background: var(--verde); color: var(--blanco); padding: 10px 24px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: background 0.2s, transform 0.15s; }
+    .nav-cta:hover { background: var(--verde-claro); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 70% 50%, rgba(82,183,136,0.18) 0%, transparent 60%), radial-gradient(ellipse at 10% 80%, rgba(224,122,47,0.12) 0%, transparent 50%), var(--crema);
+      display: flex; align-items: center; padding: 120px 40px 80px; position: relative; overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 580px; height: 580px;
+      background: radial-gradient(circle at 40% 40%, var(--verde-suave), var(--verde-claro));
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      opacity: 0.3; animation: morph 8s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      50%      { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+    }
+    .hero-content { max-width: 620px; position: relative; z-index: 1; }
+    .hero-badge { display: inline-block; background: var(--naranja-suave); color: var(--naranja); padding: 6px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 24px; animation: fadeUp 0.7s ease both; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.4rem); line-height: 1.1; font-weight: 900; color: var(--texto); animation: fadeUp 0.7s 0.1s ease both; }
+    .hero h1 em { color: var(--verde); font-style: italic; }
+    .hero p { margin-top: 20px; font-size: 1.1rem; color: var(--gris); line-height: 1.7; max-width: 500px; animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-btns { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+    .btn-primary { background: var(--verde); color: var(--blanco); padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(45,106,79,0.3); }
+    .btn-primary:hover { background: var(--verde-claro); transform: translateY(-2px); }
+    .btn-secondary { border: 2px solid var(--verde); color: var(--verde); padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.2s; }
+    .btn-secondary:hover { background: var(--verde); color: var(--blanco); }
+    .hero-stats { margin-top: 56px; display: flex; gap: 40px; animation: fadeUp 0.7s 0.4s ease both; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--verde); }
+    .stat-label { font-size: 0.85rem; color: var(--gris); margin-top: 2px; }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+    /* SECTION */
+    section { padding: 90px 40px; }
+    .section-label { display: inline-block; color: var(--naranja); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 900; line-height: 1.15; color: var(--texto); max-width: 600px; }
+    .section-title em { color: var(--verde); font-style: italic; }
+    .section-sub { margin-top: 16px; font-size: 1rem; color: var(--gris); line-height: 1.7; max-width: 560px; }
+
+    /* PILARES */
+    #pilares { background: var(--blanco); }
+    .pilares-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    .pilar-card { background: var(--crema); border-radius: var(--radio); padding: 36px 32px; border: 1px solid rgba(82,183,136,0.15); transition: transform 0.25s, box-shadow 0.25s; }
+    .pilar-card:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+    .pilar-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 20px; }
+    .pilar-card:nth-child(1) .pilar-icon { background: var(--verde-suave); }
+    .pilar-card:nth-child(2) .pilar-icon { background: var(--naranja-suave); }
+    .pilar-card:nth-child(3) .pilar-icon { background: #e0f0ff; }
+    .pilar-card:nth-child(4) .pilar-icon { background: #ffe8f0; }
+    .pilar-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .pilar-card p { font-size: 0.92rem; color: var(--gris); line-height: 1.65; }
+
+    /* EVENTOS */
+    #eventos { background: var(--crema); }
+    .eventos-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .evento-card { background: var(--blanco); border-radius: var(--radio); overflow: hidden; border: 1px solid rgba(82,183,136,0.12); transition: transform 0.25s, box-shadow 0.25s; }
+    .evento-card:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+    .evento-banner { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; }
+    .evento-banner.verde { background: linear-gradient(135deg, var(--verde), var(--verde-claro)); }
+    .evento-banner.naranja { background: linear-gradient(135deg, #e07a2f, #f4a261); }
+    .evento-banner.azul { background: linear-gradient(135deg, #1d7eba, #48cae4); }
+    .evento-body { padding: 28px 28px 24px; }
+    .evento-fecha { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--naranja); margin-bottom: 8px; }
+    .evento-body h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+    .evento-body p { font-size: 0.9rem; color: var(--gris); line-height: 1.6; margin-bottom: 20px; }
+    .evento-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tag { background: var(--verde-suave); color: var(--verde); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+    .tag.naranja { background: var(--naranja-suave); color: var(--naranja); }
+    .btn-inscribir { display: block; text-align: center; background: var(--verde); color: var(--blanco); padding: 12px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; transition: background 0.2s, transform 0.15s; cursor: pointer; border: none; width: 100%; font-family: 'DM Sans', sans-serif; }
+    .btn-inscribir:hover { background: var(--verde-claro); transform: translateY(-1px); }
+
+    /* TIPS */
+    #tips { background: var(--verde); color: var(--blanco); }
+    #tips .section-label { color: var(--verde-suave); }
+    #tips .section-title { color: var(--blanco); }
+    #tips .section-sub { color: rgba(255,255,255,0.7); }
+    .tips-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .tip-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radio); padding: 28px 24px; transition: background 0.2s; }
+    .tip-card:hover { background: rgba(255,255,255,0.14); }
+    .tip-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--verde-suave); margin-bottom: 12px; }
+    .tip-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .tip-card p { font-size: 0.87rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(26,46,35,0.65); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: var(--blanco); border-radius: 24px; padding: 48px 44px; max-width: 560px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto; animation: slideUp 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+    @keyframes slideUp { from { opacity:0; transform: translateY(30px) scale(0.96); } to { opacity:1; transform: translateY(0) scale(1); } }
+    .modal-close { position: absolute; top: 20px; right: 24px; background: none; border: none; font-size: 1.5rem; color: var(--gris); cursor: pointer; line-height: 1; transition: color 0.2s; }
+    .modal-close:hover { color: var(--texto); }
+    .modal-evento-tag { display: inline-block; background: var(--verde-suave); color: var(--verde); padding: 5px 16px; border-radius: 50px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px; }
+    .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; color: var(--texto); }
+    .modal-desc { font-size: 0.92rem; color: var(--gris); margin-bottom: 32px; line-height: 1.6; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; font-weight: 600; color: var(--texto); }
+    label span { color: var(--naranja); }
+    input, select { padding: 12px 16px; border-radius: 12px; border: 1.5px solid #e2e8f0; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--texto); background: var(--crema); transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+    input:focus, select:focus { border-color: var(--verde-claro); box-shadow: 0 0 0 3px rgba(82,183,136,0.15); }
+    input.error { border-color: #e74c3c; }
+    .error-msg { font-size: 0.78rem; color: #e74c3c; display: none; }
+    .error-msg.show { display: block; }
+    .form-divider { grid-column: 1/-1; border: none; border-top: 1px solid #f0f0f0; margin: 4px 0; }
+    .form-section-label { grid-column: 1/-1; font-size: 0.78rem; font-weight: 700; color: var(--naranja); letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .form-section-label::after { content: ''; flex: 1; height: 1px; background: var(--naranja-suave); }
+    .check-group { grid-column: 1/-1; display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--gris); line-height: 1.5; }
+    .check-group input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--verde); margin-top: 1px; padding: 0; }
+    .btn-submit { grid-column: 1/-1; margin-top: 8px; background: var(--verde); color: var(--blanco); padding: 15px; border-radius: 14px; border: none; cursor: pointer; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(45,106,79,0.3); }
+    .btn-submit:hover { background: var(--verde-claro); transform: translateY(-2px); }
+
+    /* SUCCESS */
+    .success-view { display: none; text-align: center; padding: 20px 0; }
+    .success-view.show { display: block; }
+    .success-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--verde-suave); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 24px; }
+    .success-view h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: var(--texto); margin-bottom: 12px; }
+    .success-view p { font-size: 0.95rem; color: var(--gris); line-height: 1.65; }
+    .btn-cerrar-ok { margin-top: 28px; display: inline-block; background: var(--verde); color: var(--blanco); padding: 13px 36px; border-radius: 50px; font-weight: 600; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; transition: background 0.2s; }
+    .btn-cerrar-ok:hover { background: var(--verde-claro); }
+
+    /* FOOTER */
+    footer { background: var(--texto); color: rgba(255,255,255,0.7); padding: 60px 40px 40px; text-align: center; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--blanco); margin-bottom: 12px; }
+    .footer-logo span { color: var(--verde-claro); }
+    footer p { font-size: 0.88rem; line-height: 1.7; max-width: 420px; margin: 0 auto; }
+    .footer-links { display: flex; justify-content: center; gap: 28px; margin: 28px 0; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--verde-claro); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 32px; padding-top: 28px; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 720px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      section { padding: 70px 20px; }
+      .hero { padding: 100px 20px 60px; }
+      .hero-stats { gap: 24px; }
+      .modal { padding: 36px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🌿 Vivir<span>Sano</span></div>
+  <ul class="nav-links">
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#tips">Consejos</a></li>
+  </ul>
+  <a href="#eventos" class="nav-cta">Inscríbete</a>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-blob"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏥 Equipo de Promoción de la Salud Comunal</div>
+    <h1>Muévete, come bien,<br/><em>vive más sano</em></h1>
+    <p>Programas gratuitos de actividad física y alimentación saludable para toda la comunidad. Únete a nuestros eventos y construye un estilo de vida que te haga bien.</p>
+    <div class="hero-btns">
+      <a href="#eventos" class="btn-primary">Ver eventos →</a>
+      <a href="#pilares" class="btn-secondary">¿Qué hacemos?</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">+1.200</div><div class="stat-label">Vecinos participando</div></div>
+      <div><div class="stat-num">48</div><div class="stat-label">Talleres al año</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Gratuitos</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pilares">
+  <div class="section-label">Nuestros pilares</div>
+  <h2 class="section-title">Un enfoque <em>integral</em> para tu bienestar</h2>
+  <p class="section-sub">Trabajamos en cuatro ejes fundamentales que se complementan para ayudarte a alcanzar una vida más plena y saludable.</p>
+  <div class="pilares-grid">
+    <div class="pilar-card"><div class="pilar-icon">🏃</div><h3>Actividad Física</h3><p>Clases de yoga, circuito funcional, caminatas guiadas, baile y deporte para todos los grupos etarios. El movimiento es medicina.</p></div>
+    <div class="pilar-card"><div class="pilar-icon">🥗</div><h3>Alimentación Saludable</h3><p>Talleres de cocina, guías de etiquetado nutricional, huertos comunitarios y educación sobre porciones y elecciones inteligentes.</p></div>
+    <div class="pilar-card"><div class="pilar-icon">🧠</div><h3>Salud Mental</h3><p>Charlas de bienestar emocional, técnicas de manejo del estrés, mindfulness y espacios de escucha para fortalecer tu mente.</p></div>
+    <div class="pilar-card"><div class="pilar-icon">🤝</div><h3>Comunidad & Redes</h3><p>Creamos redes de apoyo vecinal para que nadie enfrente solo el camino hacia el bienestar. Juntos somos más fuertes.</p></div>
+  </div>
+</section>
+
+<section id="eventos">
+  <div class="section-label">Próximos eventos</div>
+  <h2 class="section-title">Inscríbete a<br/><em>nuestras actividades</em></h2>
+  <p class="section-sub">Todos los eventos son gratuitos y están abiertos a los vecinos de la comuna. ¡Cupos limitados, inscríbete hoy!</p>
+  <div class="eventos-grid">
+
+    <div class="evento-card">
+      <div class="evento-banner verde">🏃‍♀️</div>
+      <div class="evento-body">
+        <div class="evento-fecha">📅 Sábado 10 de Mayo · 9:00 AM</div>
+        <h3>Caminata Saludable Comunal</h3>
+        <p>Recorre los principales espacios verdes de la comuna con guía especialista. Apta para toda la familia, sin experiencia previa.</p>
+        <div class="evento-tags"><span class="tag">Actividad Física</span><span class="tag">Familiar</span><span class="tag naranja">Cupos: 80</span></div>
+        <button class="btn-inscribir" onclick="abrirModal('Caminata Saludable Comunal','10 de Mayo · 9:00 AM · Plazuela Central')">Inscribirme ahora</button>
+      </div>
+    </div>
+
+    <div class="evento-card">
+      <div class="evento-banner naranja">🥗</div>
+      <div class="evento-body">
+        <div class="evento-fecha">📅 Miércoles 14 de Mayo · 15:00 PM</div>
+        <h3>Taller: Cocina Saludable en Casa</h3>
+        <p>Aprende a preparar recetas nutritivas, económicas y deliciosas con ingredientes de temporada. Incluye degustación y recetario.</p>
+        <div class="evento-tags"><span class="tag">Alimentación</span><span class="tag naranja">Cupos: 30</span></div>
+        <button class="btn-inscribir" onclick="abrirModal('Taller: Cocina Saludable en Casa','14 de Mayo · 15:00 PM · CESFAM Central')">Inscribirme ahora</button>
+      </div>
+    </div>
+
+    <div class="evento-card">
+      <div class="evento-banner azul">🧘</div>
+      <div class="evento-body">
+        <div class="evento-fecha">📅 Viernes 16 de Mayo · 18:00 PM</div>
+        <h3>Yoga & Mindfulness al Aire Libre</h3>
+        <p>Sesión de yoga restaurativo y meditación guiada en el parque comunal. Trae tu colchoneta, todo lo demás lo ponemos nosotros.</p>
+        <div class="evento-tags"><span class="tag">Bienestar Mental</span><span class="tag">Actividad Física</span><span class="tag naranja">Cupos: 50</span></div>
+        <button class="btn-inscribir" onclick="abrirModal('Yoga & Mindfulness al Aire Libre','16 de Mayo · 18:00 PM · Parque Comunal')">Inscribirme ahora</button>
+      </div>
+    </div>
+
+    <div class="evento-card">
+      <div class="evento-banner verde">🏋️</div>
+      <div class="evento-body">
+        <div class="evento-fecha">📅 Sábado 24 de Mayo · 10:00 AM</div>
+        <h3>Circuito Funcional para Adultos Mayores</h3>
+        <p>Ejercicios de fuerza, equilibrio y coordinación adaptados para adultos mayores. Supervisado por kinesiólogos del equipo comunal.</p>
+        <div class="evento-tags"><span class="tag">Adulto Mayor</span><span class="tag">Actividad Física</span><span class="tag naranja">Cupos: 25</span></div>
+        <button class="btn-inscribir" onclick="abrirModal('Circuito Funcional para Adultos Mayores','24 de Mayo · 10:00 AM · Gimnasio Municipal')">Inscribirme ahora</button>
+      </div>
+    </div>
+
+    <div class="evento-card">
+      <div class="evento-banner naranja">🌱</div>
+      <div class="evento-body">
+        <div class="evento-fecha">📅 Domingo 25 de Mayo · 10:00 AM</div>
+        <h3>Taller Huerto Urbano Comunitario</h3>
+        <p>Aprende a cultivar verduras y hierbas en espacios reducidos. Ideal para iniciarse en el autoabastecimiento sano y sostenible.</p>
+        <div class="evento-tags"><span class="tag">Alimentación</span><span class="tag">Familiar</span><span class="tag naranja">Cupos: 20</span></div>
+        <button class="btn-inscribir" onclick="abrirModal('Taller Huerto Urbano Comunitario','25 de Mayo · 10:00 AM · Sede Vecinal')">Inscribirme ahora</button>
+      </div>
+    </div>
+
+    <div class="evento-card">
+      <div class="evento-banner azul">🍎</div>
+      <div class="evento-body">
+        <div class="evento-fecha">📅 Martes 27 de Mayo · 16:00 PM</div>
+        <h3>Charla: Nutrición sin Mitos</h3>
+        <p>Una nutricionista desmitifica las dietas de moda y entrega herramientas reales para mejorar tus hábitos alimentarios diarios.</p>
+        <div class="evento-tags"><span class="tag">Alimentación</span><span class="tag naranja">Cupos: 60</span></div>
+        <button class="btn-inscribir" onclick="abrirModal('Charla: Nutrición sin Mitos','27 de Mayo · 16:00 PM · Auditorio Municipal')">Inscribirme ahora</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="tips">
+  <div class="section-label">Consejos prácticos</div>
+  <h2 class="section-title" style="color:#fff;">Pequeños cambios,<br/><em style="color:var(--verde-suave);">grandes resultados</em></h2>
+  <p class="section-sub">Incorpora estos hábitos en tu rutina. No necesitas hacer todo a la vez, ¡empieza con uno hoy!</p>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-num">01</div><h4>30 minutos de movimiento</h4><p>Caminar, bailar, subir escaleras. Suma 30 minutos de actividad moderada cada día para mejorar tu cardiovascular y estado de ánimo.</p></div>
+    <div class="tip-card"><div class="tip-num">02</div><h4>La mitad del plato: verduras</h4><p>En cada comida, llena al menos la mitad de tu plato con verduras y frutas de temporada. Son fuente de fibra, vitaminas y antioxidantes.</p></div>
+    <div class="tip-card"><div class="tip-num">03</div><h4>Hidratación constante</h4><p>Bebe al menos 8 vasos de agua al día. Reemplaza las bebidas azucaradas por agua con limón, infusiones o agua de frutas sin azúcar.</p></div>
+    <div class="tip-card"><div class="tip-num">04</div><h4>Sueño reparador</h4><p>Dormir entre 7 y 9 horas regula el apetito, mejora la memoria y fortalece el sistema inmune. El descanso también es salud.</p></div>
+    <div class="tip-card"><div class="tip-num">05</div><h4>Lee el etiquetado</h4><p>Revisa el sello de advertencia "Alto en". Elige alimentos sin sellos o con menos sellos para reducir el consumo de azúcar, sal y grasas.</p></div>
+    <div class="tip-card"><div class="tip-num">06</div><h4>Muévete en familia</h4><p>Cocina, camina o practica deporte en familia. Los hábitos saludables aprendidos en casa son los que más duran a lo largo de la vida.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🌿 Vivir<span>Sano</span></div>
+  <p>Programa de Promoción de la Salud. Municipalidad comprometida con el bienestar integral de sus vecinos y familias.</p>
+  <ul class="footer-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#tips">Consejos</a></li>
+  </ul>
+  <div class="footer-bottom">© 2025 Equipo de Promoción de la Salud Comunal · Todos los derechos reservados</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">×</button>
+
+    <div id="form-view">
+      <div class="modal-evento-tag" id="modal-tag">Evento</div>
+      <h2>Inscripción al evento</h2>
+      <p class="modal-desc" id="modal-desc">Completa tus datos para reservar tu cupo. ¡Es totalmente gratuito!</p>
+
+      <div class="form-grid">
+        <div class="form-section-label">Datos personales</div>
+
+        <div class="form-group full">
+          <label for="nombre">Nombre completo <span>*</span></label>
+          <input type="text" id="nombre" placeholder="Ej: María González López"/>
+          <span class="error-msg" id="err-nombre">Por favor ingresa tu nombre y apellido.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="rut">RUT <span>*</span></label>
+          <input type="text" id="rut" placeholder="12.345.678-9" maxlength="12"/>
+          <span class="error-msg" id="err-rut">Ingresa un RUT válido.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha">Fecha de nacimiento <span>*</span></label>
+          <input type="date" id="fecha"/>
+          <span class="error-msg" id="err-fecha">Selecciona tu fecha de nacimiento.</span>
+        </div>
+
+        <hr class="form-divider"/>
+        <div class="form-section-label">Datos de contacto</div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono / Celular <span>*</span></label>
+          <input type="tel" id="telefono" placeholder="+56 9 1234 5678" maxlength="15"/>
+          <span class="error-msg" id="err-telefono">Ingresa un número válido.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo electrónico <span>*</span></label>
+          <input type="email" id="correo" placeholder="tucorreo@ejemplo.com"/>
+          <span class="error-msg" id="err-correo">Ingresa un correo válido.</span>
+        </div>
+
+        <div class="form-group full">
+          <label for="sector">Sector / Población (opcional)</label>
+          <input type="text" id="sector" placeholder="Ej: Villa Los Pinos"/>
+        </div>
+
+        <hr class="form-divider"/>
+
+        <div class="form-group full">
+          <label for="evento-sel">Evento seleccionado</label>
+          <input type="text" id="evento-sel" readonly style="background:#f0f7f3; color:var(--verde); font-weight:600;"/>
+        </div>
+
+        <div class="check-group">
+          <input type="checkbox" id="autorizo"/>
+          <label for="autorizo" style="font-weight:400; cursor:pointer;">
+            Autorizo el tratamiento de mis datos personales para la gestión del evento, conforme a la Ley N° 19.628 de protección de la vida privada.
+          </label>
+        </div>
+        <span class="error-msg" id="err-check" style="grid-column:1/-1;">Debes aceptar la autorización para continuar.</span>
+
+        <button class="btn-submit" onclick="enviarFormulario()">Confirmar inscripción ✓</button>
+      </div>
+    </div>
+
+    <div class="success-view" id="success-view">
+      <div class="success-icon">✅</div>
+      <h3>¡Inscripción confirmada!</h3>
+      <p>Tu cupo ha sido reservado con éxito. Recibirás un correo de confirmación con los detalles del evento.</p>
+      <br/>
+      <p style="font-size:0.85rem; color:var(--gris);">Si tienes dudas, contáctanos al equipo de Promoción de Salud de la municipalidad.</p>
+      <button class="btn-cerrar-ok" onclick="cerrarModal()">Volver al inicio</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Formateo RUT chileno
+  document.getElementById('rut').addEventListener('input', function() {
+    let v = this.value.replace(/[^0-9kK]/g,'');
+    if (v.length > 1) {
+      let cuerpo = v.slice(0,-1);
+      let dv = v.slice(-1).toUpperCase();
+      cuerpo = cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+      this.value = cuerpo + '-' + dv;
+    } else { this.value = v; }
+  });
+
+  function abrirModal(nombreEvento, lugar) {
+    document.getElementById('modal-tag').textContent = nombreEvento;
+    document.getElementById('modal-desc').textContent = '📍 ' + lugar + '  ·  Inscripción gratuita. ¡Cupos limitados!';
+    document.getElementById('evento-sel').value = nombreEvento;
+    document.getElementById('form-view').style.display = '';
+    document.getElementById('success-view').classList.remove('show');
+    limpiarErrores();
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrarModal() {
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+    limpiarFormulario();
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) cerrarModal(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') cerrarModal(); });
+
+  function limpiarErrores() {
+    document.querySelectorAll('.error-msg').forEach(e => e.classList.remove('show'));
+    document.querySelectorAll('input').forEach(i => i.classList.remove('error'));
+  }
+
+  function limpiarFormulario() {
+    ['nombre','rut','fecha','telefono','correo','sector'].forEach(id => {
+      let el = document.getElementById(id);
+      if (el && !el.readOnly) el.value = '';
+    });
+    document.getElementById('autorizo').checked = false;
+    limpiarErrores();
+  }
+
+  function validarRut(rut) {
+    rut = rut.replace(/\./g,'').replace('-','');
+    if (rut.length < 2) return false;
+    let cuerpo = rut.slice(0,-1);
+    let dv = rut.slice(-1).toUpperCase();
+    if (!/^\d+$/.test(cuerpo)) return false;
+    let suma = 0, multiplo = 2;
+    for (let i = cuerpo.length-1; i >= 0; i--) {
+      suma += parseInt(cuerpo[i]) * multiplo;
+      multiplo = multiplo < 7 ? multiplo + 1 : 2;
+    }
+    let dvEsp = 11 - (suma % 11);
+    if (dvEsp === 11) dvEsp = '0';
+    else if (dvEsp === 10) dvEsp = 'K';
+    else dvEsp = String(dvEsp);
+    return dv === dvEsp;
+  }
+
+  function setError(inputId, msgId) {
+    document.getElementById(inputId).classList.add('error');
+    document.getElementById(msgId).classList.add('show');
+  }
+
+  function enviarFormulario() {
+    limpiarErrores();
+    let ok = true;
+    const nombre = document.getElementById('nombre').value.trim();
+    if (nombre.length < 3 || !/\s/.test(nombre)) { setError('nombre','err-nombre'); ok = false; }
+    const rut = document.getElementById('rut').value.trim();
+    if (!validarRut(rut)) { setError('rut','err-rut'); ok = false; }
+    const fecha = document.getElementById('fecha').value;
+    if (!fecha) { setError('fecha','err-fecha'); ok = false; }
+    else {
+      const edad = new Date().getFullYear() - new Date(fecha).getFullYear();
+      if (edad < 1 || edad > 120) { setError('fecha','err-fecha'); ok = false; }
+    }
+    const tel = document.getElementById('telefono').value.trim().replace(/\s/g,'');
+    if (tel.length < 9) { setError('telefono','err-telefono'); ok = false; }
+    const correo = document.getElementById('correo').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { setError('correo','err-correo'); ok = false; }
+    if (!document.getElementById('autorizo').checked) {
+      document.getElementById('err-check').classList.add('show'); ok = false;
+    }
+    if (!ok) return;
+    document.getElementById('form-view').style.display = 'none';
+    document.getElementById('success-view').classList.add('show');
+  }
+</script>
+</body>
+</html>
